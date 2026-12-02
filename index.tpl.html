@@ -234,6 +234,7 @@ a.newsrow:hover .txt { color: var(--accent); }
 .tl { list-style: none; margin: 0; padding: 0; font-size: 14px; }
 .tl li { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--line); }
 .tl li:last-child { border-bottom: 0; }
+.cv-block .tl li { grid-template-columns: 108px minmax(0, 1fr); }
 .tl .yr { font: 400 12.5px var(--font-mono); color: var(--muted); font-variant-numeric: tabular-nums; padding-top: 1px; }
 .advisor { display: flex; align-items: center; gap: 16px; padding: 14px 18px; color: var(--ink); }
 .advisor:hover { text-decoration: none; border-color: var(--accent); }
@@ -572,9 +573,11 @@ footer img { height: 32px; filter: var(--logo-filter); opacity: .8; }
     <div class="panel cv-block">
       <h2 data-ko="주요 활동" data-en="Service">주요 활동</h2>
       <ul class="tl">
-        <li><span class="yr">2025–</span><span data-ko-html="부원장 겸 양자 네트워크 및 보안 센터장, <a href=&quot;https://iqq.hanyang.ac.kr/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>한양양자연구원(HY-IQQ)</a>" data-en-html="Deputy Director and Head of the Quantum Network &amp;amp; Security Center, <a href=&quot;https://iqq.hanyang.ac.kr/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>Hanyang Institute for Quantum (HY-IQQ)</a>">부원장 겸 양자 네트워크 및 보안 센터장, <a href="https://iqq.hanyang.ac.kr/" target="_blank" rel="noopener">한양양자연구원(HY-IQQ)</a></span></li>
-        <li><span class="yr">–</span><span data-ko-html="기술 및 정책분과 위원장, <a href=&quot;https://kcryptoforum.or.kr/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>한국암호포럼</a>" data-en-html="Chair, Technology &amp;amp; Policy Subcommittee, <a href=&quot;https://kcryptoforum.or.kr/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>Korea Cryptography Forum</a>">기술 및 정책분과 위원장, <a href="https://kcryptoforum.or.kr/" target="_blank" rel="noopener">한국암호포럼</a></span></li>
-        <li><span class="yr">–</span><span data-ko="위원장, 한국정보보호학회 자동차 및 무인이동체보안연구회" data-en="Chair, KIISC Automotive &amp; Unmanned Mobility Security Research Group">위원장, 한국정보보호학회 자동차 및 무인이동체보안연구회</span></li>
+        <li><span class="yr">2026.1–</span><span data-ko-html="기술 및 정책분과 위원장, <a href=&quot;https://kcryptoforum.or.kr/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>한국암호포럼</a>" data-en-html="Chair, Technology &amp;amp; Policy Subcommittee, <a href=&quot;https://kcryptoforum.or.kr/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>Korea Cryptography Forum</a>">기술 및 정책분과 위원장, <a href="https://kcryptoforum.or.kr/" target="_blank" rel="noopener">한국암호포럼</a></span></li>
+        <li><span class="yr">2025.3–</span><span data-ko-html="ERICA 부원장, <a href=&quot;https://iqq.hanyang.ac.kr/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>한양양자연구원(HY-IQQ)</a>" data-en-html="Deputy Director (ERICA), <a href=&quot;https://iqq.hanyang.ac.kr/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>Hanyang Institute for Quantum (HY-IQQ)</a>">ERICA 부원장, <a href="https://iqq.hanyang.ac.kr/" target="_blank" rel="noopener">한양양자연구원(HY-IQQ)</a></span></li>
+        <li><span class="yr">2025.3–</span><span data-ko-html="센터장, <a href=&quot;https://iqq.hanyang.ac.kr/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>한양양자연구원(HY-IQQ)</a> 양자 네트워크 및 보안 센터" data-en-html="Head, Quantum Network &amp;amp; Security Center, <a href=&quot;https://iqq.hanyang.ac.kr/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>HY-IQQ</a>">센터장, <a href="https://iqq.hanyang.ac.kr/" target="_blank" rel="noopener">한양양자연구원(HY-IQQ)</a> 양자 네트워크 및 보안 센터</span></li>
+        <li><span class="yr">2024.1–</span><span data-ko="위원장, 한국정보보호학회 자동차 및 무인이동체보안연구회" data-en="Chair, KIISC Automotive &amp; Unmanned Mobility Security Research Group">위원장, 한국정보보호학회 자동차 및 무인이동체보안연구회</span></li>
+        <li><span class="yr">2022.1–</span><span data-ko="상임이사, 한국정보보호학회" data-en="Standing Director, Korea Institute of Information Security &amp; Cryptology (KIISC)">상임이사, 한국정보보호학회</span></li>
       </ul>
     </div>
 
@@ -582,21 +585,23 @@ footer img { height: 32px; filter: var(--logo-filter); opacity: .8; }
       <div class="panel cv-block">
         <h2 data-ko="경력" data-en="Career">경력</h2>
         <ul class="tl">
-          <li><span class="yr">2020–</span><span data-ko="교수, 한양대학교 ERICA" data-en="Professor, Hanyang University ERICA">교수, 한양대학교 ERICA</span></li>
-          <li><span class="yr">2017–2020</span><span data-ko="부교수, 한양대학교 ERICA" data-en="Associate Professor, Hanyang University ERICA">부교수, 한양대학교 ERICA</span></li>
-          <li><span class="yr">2015–2017</span><span data-ko="조교수, 고려대학교 세종" data-en="Assistant Professor, Korea University Sejong">조교수, 고려대학교 세종</span></li>
-          <li><span class="yr">2014–2015</span><span data-ko="연구교수, 고려대학교 정보보호대학원" data-en="Research Professor, Korea University School of Cybersecurity">연구교수, 고려대학교 정보보호대학원</span></li>
-          <li><span class="yr">2012–2014</span><span data-ko="박사후연구원, Purdue University" data-en="Postdoctoral Researcher, Purdue University">박사후연구원, Purdue University</span></li>
-          <li><span class="yr">2010–2012</span><span data-ko="선임연구원, 한국인터넷진흥원" data-en="Senior Researcher, Korea Internet &amp; Security Agency">선임연구원, 한국인터넷진흥원</span></li>
-          <li><span class="yr">2006–2010</span><span data-ko="연구원, 금융보안연구원" data-en="Researcher, Financial Security Agency">연구원, 금융보안연구원</span></li>
+          <li><span class="yr">2026.9–</span><span data-ko="교수, 한양대학교 ERICA 컴퓨터학부" data-en="Professor, Division of Computer Science, Hanyang University ERICA">교수, 한양대학교 ERICA 컴퓨터학부</span></li>
+          <li><span class="yr">2020.3–2026.8</span><span data-ko="교수, 한양대학교 ERICA 전자공학부" data-en="Professor, School of Electrical Engineering, Hanyang University ERICA">교수, 한양대학교 ERICA 전자공학부</span></li>
+          <li><span class="yr">2017.3–2020.2</span><span data-ko="부교수, 한양대학교 ERICA 전자공학부" data-en="Associate Professor, School of Electrical Engineering, Hanyang University ERICA">부교수, 한양대학교 ERICA 전자공학부</span></li>
+          <li><span class="yr">2015.3–2017.2</span><span data-ko="조교수, 고려대학교 세종캠퍼스 수학과" data-en="Assistant Professor, Department of Mathematics, Korea University Sejong Campus">조교수, 고려대학교 세종캠퍼스 수학과</span></li>
+          <li><span class="yr">2014.6–2015.2</span><span data-ko="연구교수, 고려대학교 정보보호대학원 BK21+ 사업단" data-en="Research Professor, BK21+ Program, Korea University Graduate School of Information Security">연구교수, 고려대학교 정보보호대학원 BK21+ 사업단</span></li>
+          <li><span class="yr">2012.2–2014.5</span><span data-ko="박사후연구원, 미국 Purdue University 컴퓨터학과" data-en="Postdoctoral Researcher, Department of Computer Science, Purdue University, USA">박사후연구원, 미국 Purdue University 컴퓨터학과</span></li>
+          <li><span class="yr">2010.2–2012.1</span><span data-ko="선임연구원, 한국인터넷진흥원" data-en="Senior Researcher, Korea Internet &amp; Security Agency">선임연구원, 한국인터넷진흥원</span></li>
+          <li><span class="yr">2006.12–2010.1</span><span data-ko="주임연구원, 금융보안연구원" data-en="Researcher, Financial Security Agency">주임연구원, 금융보안연구원</span></li>
+          <li><span class="yr">2006.5–2006.11</span><span data-ko="연구전임강사, 고려대학교 정보보호대학원 BK21 사업단" data-en="Research Lecturer, BK21 Program, Korea University Graduate School of Information Security">연구전임강사, 고려대학교 정보보호대학원 BK21 사업단</span></li>
         </ul>
       </div>
       <div class="panel cv-block">
         <h2 data-ko="학력" data-en="Education">학력</h2>
         <ul class="tl">
-          <li><span class="yr">2006</span><span data-ko="박사, 이화여자대학교 (지도교수 이상호)" data-en="Ph.D., Ewha Womans University (advisor: Prof. Sang-Ho Lee)">박사, 이화여자대학교 (지도교수 이상호)</span></li>
-          <li><span class="yr">2002</span><span data-ko="석사, 이화여자대학교 (지도교수 이상호)" data-en="M.S., Ewha Womans University (advisor: Prof. Sang-Ho Lee)">석사, 이화여자대학교 (지도교수 이상호)</span></li>
-          <li><span class="yr">2000</span><span data-ko="학사, 이화여자대학교 수학과" data-en="B.S. in Mathematics, Ewha Womans University">학사, 이화여자대학교 수학과</span></li>
+          <li><span class="yr">2006.2</span><span data-ko="공학박사, 이화여자대학교 컴퓨터학과 (지도교수 이상호)" data-en="Ph.D. in Computer Science, Ewha Womans University (advisor: Prof. Sang-Ho Lee)">공학박사, 이화여자대학교 컴퓨터학과 (지도교수 이상호)</span></li>
+          <li><span class="yr">2002.2</span><span data-ko="공학석사, 이화여자대학교 컴퓨터학과 (지도교수 이상호)" data-en="M.S. in Computer Science, Ewha Womans University (advisor: Prof. Sang-Ho Lee)">공학석사, 이화여자대학교 컴퓨터학과 (지도교수 이상호)</span></li>
+          <li><span class="yr">2000.2</span><span data-ko="학사, 이화여자대학교 수학과" data-en="B.S. in Mathematics, Ewha Womans University">학사, 이화여자대학교 수학과</span></li>
         </ul>
       </div>
     </div>

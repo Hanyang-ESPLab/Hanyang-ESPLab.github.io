@@ -1,8 +1,7 @@
 [
   {
     "d": "2026.11.19",
-    "y": 2026,
-    "planned": true,
+    "planned": false,
     "ev_en": "Financial Sector PQC Seminar",
     "ev_ko": "금융권 PQC 세미나",
     "t_en": "Post-Quantum Cryptography (PQC) Standardization and Migration Policy Trends — Focusing on Overseas Financial-Sector Policies",
@@ -10,8 +9,7 @@
   },
   {
     "d": "2026.11.13",
-    "y": 2026,
-    "planned": true,
+    "planned": false,
     "ev_en": "2026 Practical Training Program on Post-Quantum Cryptography, 2nd Session",
     "ev_ko": "2026 양자내성암호 전문교육 실무과정 2차",
     "t_en": "Quantum Threats, Limitations of Current Cryptography, PQC Overview, and Domestic/International Migration Trends",
@@ -19,7 +17,6 @@
   },
   {
     "d": "2026.11.4",
-    "y": 2026,
     "planned": false,
     "ev_en": "2026 KpqC Conference",
     "ev_ko": "2026 양자내성암호연구단 컨퍼런스",
@@ -28,7 +25,6 @@
   },
   {
     "d": "2026.10",
-    "y": 2026,
     "planned": false,
     "ev_en": "Korea–Mongolia Cybersecurity Cooperation Program, KISA / MDDIC",
     "ev_ko": "KISA–몽골 디지털개발혁신통신부 한·몽 사이버보안 협력 프로그램",
@@ -37,7 +33,6 @@
   },
   {
     "d": "2026.9.16",
-    "y": 2026,
     "planned": false,
     "ev_en": "IT Mega Vision × IITP Tech & Future Insight Concert 2026",
     "ev_ko": "IT 메가비전 × IITP 테크&퓨처 인사이트 콘서트 2026",
@@ -46,7 +41,6 @@
   },
   {
     "d": "2026.9.11",
-    "y": 2026,
     "planned": false,
     "ev_en": "2026 Practical Training Program on Post-Quantum Cryptography, 1st Session",
     "ev_ko": "2026 양자내성암호 전문교육 실무과정 1차",
@@ -55,7 +49,6 @@
   },
   {
     "d": "2026.9.9",
-    "y": 2026,
     "planned": false,
     "ev_en": "2026 Industry–Academia–Research Conference on Post-Quantum Cryptography",
     "ev_ko": "2026 양자내성암호 산학연 컨퍼런스",
@@ -64,7 +57,6 @@
   },
   {
     "d": "2026.8.31",
-    "y": 2026,
     "planned": false,
     "ev_en": "Future Security Technology Forum, National Security Research Institute",
     "ev_ko": "국가보안기술연구소 미래보안기술포럼",
@@ -73,7 +65,6 @@
   },
   {
     "d": "2026.8.18",
-    "y": 2026,
     "planned": false,
     "ev_en": "Invited Seminar, Hanyang University",
     "ev_ko": "한양대학교 초청 세미나",
@@ -82,7 +73,6 @@
   },
   {
     "d": "2026.7.15",
-    "y": 2026,
     "planned": false,
     "ev_en": "2nd Post-Quantum Information Security Research Meeting, Sungkyunkwan University",
     "ev_ko": "성균관대학교 제2회 Post-Quantum 정보보안 연구회",
@@ -91,7 +81,6 @@
   },
   {
     "d": "2026.6.19",
-    "y": 2026,
     "planned": false,
     "ev_en": "3rd Workshop on Automotive and Unmanned Vehicle Security",
     "ev_ko": "제3회 자동차 및 무인이동체 보안 워크숍",
@@ -100,7 +89,6 @@
   },
   {
     "d": "2025.11.18",
-    "y": 2025,
     "planned": false,
     "ev_en": "2025 KpqC Conference",
     "ev_ko": "2025 양자내성암호연구단 컨퍼런스",
@@ -109,7 +97,6 @@
   },
   {
     "d": "2025.7.11",
-    "y": 2025,
     "planned": false,
     "ev_en": "HackTheon Sejong Cybersecurity Conference 2025",
     "ev_ko": "2025 핵테온 세종 사이버보안 콘퍼런스",
@@ -118,7 +105,6 @@
   },
   {
     "d": "2025.7.8",
-    "y": 2025,
     "planned": false,
     "ev_en": "Bitgaram Energy Valley AI and Information Security Workshop",
     "ev_ko": "빛가람 에너지밸리 AI 및 정보보안 워크숍",
@@ -127,7 +113,6 @@
   },
   {
     "d": "2025.7.3",
-    "y": 2025,
     "planned": false,
     "ev_en": "KCC 2025, W-Connect Special Session",
     "ev_ko": "한국컴퓨터종합학술대회 KCC 2025 W-Connect 특별세션",
@@ -136,7 +121,6 @@
   },
   {
     "d": "2025.4.18",
-    "y": 2025,
     "planned": false,
     "ev_en": "Software Convergence Symposium 2025",
     "ev_ko": "제15회 소프트웨어 컨버전스 심포지움 SWCS 2025",
@@ -145,7 +129,6 @@
   },
   {
     "d": "2025.4.18",
-    "y": 2025,
     "planned": false,
     "ev_en": "NetSec-KR 2025",
     "ev_ko": "제31회 정보통신망 정보보호 컨퍼런스 NetSec-KR 2025",
@@ -154,7 +137,6 @@
   },
   {
     "d": "2024.10.11",
-    "y": 2024,
     "planned": false,
     "ev_en": "15th CPS Security Workshop",
     "ev_ko": "제15회 CPS 보안 워크숍",
@@ -163,7 +145,6 @@
   },
   {
     "d": "2024.4.24",
-    "y": 2024,
     "planned": false,
     "ev_en": "NetSec-KR 2024",
     "ev_ko": "제30회 정보통신망 정보보호 컨퍼런스 NetSec-KR 2024",
@@ -172,7 +153,6 @@
   },
   {
     "d": "2024.3.11",
-    "y": 2024,
     "planned": false,
     "ev_en": "Financial Supervisory Service, 2024 Digital Supervision Briefing",
     "ev_ko": "금융감독원 2024년도 디지털부문 금융감독 업무설명회",
@@ -181,7 +161,6 @@
   },
   {
     "d": "2023.5.17",
-    "y": 2023,
     "planned": false,
     "ev_en": "Security SoC Design Technology Workshop",
     "ev_ko": "대한전자공학회 보안 SoC(System on Chip) 설계 기술 워크숍",
@@ -190,7 +169,6 @@
   },
   {
     "d": "2023.4.20",
-    "y": 2023,
     "planned": false,
     "ev_en": "NetSec-KR 2023",
     "ev_ko": "제29회 정보통신망 정보보호 컨퍼런스 NetSec-KR 2023",
@@ -199,7 +177,6 @@
   },
   {
     "d": "2022.10.18",
-    "y": 2022,
     "planned": false,
     "ev_en": "Quantum Security Research Group Workshop 2022",
     "ev_ko": "2022 양자보안연구회 워크숍",
@@ -208,7 +185,6 @@
   },
   {
     "d": "2022.5.20",
-    "y": 2022,
     "planned": false,
     "ev_en": "ASK 2022 WiCSE Workshop",
     "ev_ko": "ASK 2022 춘계학술발표대회 WiCSE Workshop",
@@ -217,7 +193,6 @@
   },
   {
     "d": "2021.8–10",
-    "y": 2021,
     "planned": false,
     "ev_en": "Seminar for Women Scientists and Engineers in Information Security",
     "ev_ko": "정보보호 여성과학기술인을 위한 역량강화 세미나",
@@ -226,11 +201,42 @@
   },
   {
     "d": "2021.8.6",
-    "y": 2021,
     "planned": false,
     "ev_en": "1st Workshop on Automotive and Unmanned Vehicle Security",
     "ev_ko": "제1회 자동차 및 무인이동체 보안 워크숍",
     "t_en": "Current Status of Cryptographic Technologies for Drone Security",
     "t_ko": "드론보안을 위한 암호기술 현황"
+  },
+  {
+    "d": "2026.10.22",
+    "planned": false,
+    "ev_ko": "2026년 국방 사이버 정책 관리자과정 1차",
+    "ev_en": "2026 Defense Cyber Policy Management Course, Session 1",
+    "t_ko": "양자위협에 대비한 국방 암호체계 전환 전략",
+    "t_en": "Strategies for Migrating Defense Cryptosystems against Quantum Threats"
+  },
+  {
+    "d": "2026.10.29",
+    "planned": false,
+    "ev_ko": "2026년 국방 사이버 정책 관리자과정 2차",
+    "ev_en": "2026 Defense Cyber Policy Management Course, Session 2",
+    "t_ko": "양자위협에 대비한 국방 암호체계 전환 전략",
+    "t_en": "Strategies for Migrating Defense Cryptosystems against Quantum Threats"
+  },
+  {
+    "d": "2026.11.19",
+    "planned": false,
+    "ev_ko": "2026년 국방 사이버 정책 관리자과정 3차",
+    "ev_en": "2026 Defense Cyber Policy Management Course, Session 3",
+    "t_ko": "양자위협에 대비한 국방 암호체계 전환 전략",
+    "t_en": "Strategies for Migrating Defense Cryptosystems against Quantum Threats"
+  },
+  {
+    "d": "2026.11.9",
+    "planned": false,
+    "ev_ko": "제4회 DeCREC 2026 (국방암호 및 우주전자파보안)",
+    "ev_en": "The 4th DeCREC 2026 (Defense Cryptography and Space Electromagnetic Security)",
+    "t_ko": "국내외 양자내성암호 전환 정책 동향",
+    "t_en": "Domestic and International Policy Trends in Post-Quantum Cryptography Migration"
   }
 ]
