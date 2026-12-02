@@ -94,6 +94,8 @@ def build_dist(fragment_path=HERE / "index.html", out_dir=HERE / "dist"):
     (out_dir / ".nojekyll").write_text("")
     for k in images:
         shutil.copyfile(src / k, out_dir / k)
+    for f in src.glob("google*.html"):  # Google Search Console ownership file; must stay at the site root
+        shutil.copyfile(f, out_dir / f.name)
     if (src / "admin").is_dir():  # the admin page (Sveltia CMS) is served at /admin/
         shutil.copytree(src / "admin", out_dir / "admin")
     files = [p for p in out_dir.rglob("*") if p.is_file()]
