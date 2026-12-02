@@ -4,11 +4,12 @@ index.html is written for a viewer that supplies the <html>/<head>/<body> skelet
 complete document (head metadata + the base reset that skeleton provided) and copies the images.
 Standard library only:  python3 make_dist.py
 """
-import json, re, shutil
+import datetime, json, re, shutil
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 
+SITE_URL = "https://esplab.hanyang.ac.kr/"
 TITLE = "ESP Lab | 임베디드 보안 및 프라이버시 연구실"
 DESC = "한양대학교 ERICA 임베디드 보안 및 프라이버시 연구실(ESP Lab). 암호공학, 양자보안, 지능형 모빌리티 보안을 연구합니다."
 # What the viewer's skeleton used to provide; the page CSS assumes it ([hidden] drives the hash routing).
@@ -43,7 +44,7 @@ def split_fragment(frag):
     return parts["<link> block"], parts["page <style> block"], body
 
 
-def wrap(links, style, body):
+def wrap(links, style, body, og_image=None):
     head = "\n".join([
         '<meta charset="utf-8">',
         '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">',
@@ -51,6 +52,10 @@ def wrap(links, style, body):
         f'<meta name="description" content="{DESC}">',
         f'<meta property="og:title" content="{TITLE}">',
         f'<meta property="og:description" content="{DESC}">',
+        '<meta property="og:type" content="website">',
+        f'<meta property="og:url" content="{SITE_URL}">',
+        *([f'<meta property="og:image" content="{SITE_URL}{og_image}">'] if og_image else []),
+        f'<link rel="canonical" href="{SITE_URL}">',
         '<meta name="robots" content="index, follow">',
         links.rstrip("\n"),
         RESET,
@@ -76,10 +81,21 @@ def build_dist(fragment_path=HERE / "index.html", out_dir=HERE / "dist"):
     if out_dir.exists():
         shutil.rmtree(out_dir)
     (out_dir / "images").mkdir(parents=True)
-    (out_dir / "index.html").write_text(wrap(links, style, body), encoding="utf-8")
+    site = src / "data" / "site.json"
+    og_image = json.loads(site.read_text(encoding="utf-8")).get("hero", {}).get("img") if site.exists() else None
+    if og_image not in images:
+        og_image = None
+    (out_dir / "index.html").write_text(wrap(links, style, body, og_image), encoding="utf-8")
+    # search engines: allow everything (admin/ keeps itself out with a noindex meta) and point at a one-URL sitemap (the menus are #fragments of the same page)
+    (out_dir / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}sitemap.xml\n")
+    (out_dir / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        f"  <url><loc>{SITE_URL}</loc><lastmod>{datetime.date.today().isoformat()}</lastmod></url>\n</urlset>\n")
     (out_dir / ".nojekyll").write_text("")
     for k in images:
         shutil.copyfile(src / k, out_dir / k)
+    if (src / "admin").is_dir():  # the admin page (Sveltia CMS) is served at /admin/
+        shutil.copytree(src / "admin", out_dir / "admin")
     files = [p for p in out_dir.rglob("*") if p.is_file()]
     print(f"dist: {len(files)} files, {sum(p.stat().st_size for p in files) / 1024:.0f} KB -> {out_dir}")
 

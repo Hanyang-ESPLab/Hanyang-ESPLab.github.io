@@ -5,6 +5,28 @@
 
 사이트는 정적 페이지 하나로 되어 있습니다. 메뉴는 주소의 `#` 뒤 이름으로 바뀌고, 한국어와 영어 전환, 다크 모드가 있습니다.
 
+## 관리 페이지
+
+소식, 초청 강연, 구성원, 연구과제, 언론 보도, 교수 사진과 수상, 첫 화면 사진과 대표 연구는 <https://esplab.hanyang.ac.kr/admin/> 에서 입력 폼으로 고칠 수 있습니다.
+저장을 누르면 해당 JSON 파일이 `main`에 커밋되고, GitHub Actions가 빌드해서 1~2분 뒤 사이트에 반영됩니다.
+
+로그인은 GitHub 토큰으로 합니다. 이 저장소에 쓰기 권한이 있는 GitHub 계정이 필요합니다.
+
+1. 관리 페이지에서 "액세스 토큰으로 로그인"을 누릅니다. "GitHub으로 로그인"은 별도 인증 서버가 없어서 동작하지 않습니다.
+2. 창에 있는 링크로 GitHub 토큰 만들기 화면을 엽니다. classic 토큰이면 `repo` 권한, fine-grained 토큰이면 이 저장소의 Contents 읽기·쓰기 권한을 줍니다.
+3. 만든 토큰을 붙여 넣습니다. 토큰은 그 브라우저에만 저장되니 공용 컴퓨터에서는 쓰고 나서 로그아웃합니다.
+
+알아 둘 점:
+
+- 저장할 때마다 바로 배포됩니다. 고친 뒤 1~2분 후 사이트를 열어 확인합니다.
+- 날짜나 분류가 잘못 들어가면 빌드가 멈추고 이전 사이트가 그대로 남습니다. 저장소의 Actions 탭에서 빨간 실행을 열면 어느 항목이 문제인지 나옵니다.
+- 사진은 한 장에 1 MB 이하로 줄여서 올립니다. 올린 사진은 `images/`에 저장됩니다.
+- 목록 순서는 신경 쓰지 않아도 됩니다. 소식, 강연, 수상은 빌드할 때 날짜순으로 정렬됩니다.
+- 연구 분야 설명은 교수님이 주신 글입니다. 교수님 확인 없이 고치지 않습니다.
+- 교수 주요 활동, 경력, 학력은 `index.tpl.html`에 직접 적혀 있어 관리 페이지에서 고치지 못합니다.
+- 논문 목록과 논문 링크는 관리 페이지에서 고치지 않습니다. 아래 "논문 목록 갱신"을 따릅니다.
+- 관리 페이지의 입력 칸 구성은 `admin/config.yml`에 있습니다. JSON에 새 항목 이름을 추가하면 이 파일에도 같은 이름의 칸을 추가해야 저장할 때 사라지지 않습니다.
+
 ## 어디를 고치나
 
 | 고칠 내용 | 파일 |
@@ -12,7 +34,8 @@
 | 디자인, 문구, 레이아웃 | `index.tpl.html` (위쪽 `<style>`이 CSS, 가운데가 마크업, 맨 아래 `<script>`가 데이터를 화면에 그리는 코드) |
 | 소식, 행사 | `data/news.json` |
 | 구성원 (박사, 석사, 학부, 졸업생) | `data/members.json` |
-| 교수 소개 (경력, 학력, 수상) | `data/professor.json` |
+| 교수 사진, 수상 | `data/professor.json` |
+| 교수 주요 활동, 경력, 학력 | `index.tpl.html`의 PROFESSOR 부분 |
 | 초청 강연 | `data/talks.json` |
 | 연구과제 | `data/projects.json` |
 | 언론 보도 | `data/press.json` |
@@ -89,7 +112,8 @@ data/            사이트에 들어가는 내용 (JSON)
 images/          사진
 logo.png         로고
 build.py         data/*.json + index.tpl.html -> index.html, 그리고 make_dist.py로 dist/
-make_dist.py     index.html을 완전한 HTML 문서로 감싸고 사진을 복사해 dist/를 만듦
+admin/           관리 페이지 (Sveltia CMS). index.html과 입력 칸 구성 config.yml
+make_dist.py     index.html을 완전한 HTML 문서로 감싸고 사진, robots.txt, sitemap.xml과 함께 dist/를 만듦
 gs_parse.py      옛 Google Sites 페이지 해석기 (--sync-gs 전용, 평소에는 쓰지 않음)
 requirements.txt openpyxl, beautifulsoup4
 .github/workflows/pages.yml   push 때 빌드하고 GitHub Pages에 배포

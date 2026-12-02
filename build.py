@@ -185,7 +185,7 @@ def local_img(url):
     return "images/" + name
 
 def used_images(data):
-    """Names of every images/<hash>.jpg the data refers to (what index.html needs next to it)."""
+    """Names of every images/<file> (jpg, png, webp, gif) the data refers to (what index.html needs next to it)."""
     out = set()
     def walk(x):
         if isinstance(x, dict):
@@ -194,7 +194,7 @@ def used_images(data):
         elif isinstance(x, list):
             for v in x:
                 walk(v)
-        elif isinstance(x, str) and re.fullmatch(r"images/[0-9a-f]{12}\.jpg", x):
+        elif isinstance(x, str) and re.fullmatch(r"images/[^/\s]+\.(?:jpe?g|png|webp|gif)", x, re.I):
             out.add(x[len("images/"):])
     walk(data)
     return out
@@ -253,6 +253,59 @@ def sync_gs():
     save("professor", prof)
     save("talks", fresh("invited-talk", load_talks))
 
+# News category -> the colour class of its tag on the page; the categories match NEWS_CATS in index.tpl.html.
+NEWS_TYPE = {"Workshop": "event", "Exhibition": "event", "International Cooperation": "event", "News": "event",
+             "Top Conference": "paper", "Award": "award", "Patent": "patent", "New research project": "project"}
+PLACEHOLDER_PHOTO = "images/ca08bc2d7f88.jpg"  # the generic person icon used when a member has no photo
+
+def normalize(data):
+    """Fill the values that follow from others, so the admin page (admin/config.yml) only asks for what a person knows.
+
+    Entries edited on the admin page may lack optional keys and come in any order; this sorts them, fills defaults
+    and stops the build with a readable message when a required value is malformed (the Actions log shows it).
+    """
+    errors = []
+    datekey = lambda d: [int(x) for x in re.findall(r"\d+", d or "")]  # "2026.9.16" sorts before "2026.11.19"
+    def need(ok, where, what):
+        if not ok:
+            errors.append(f"{where}: {what}")
+    for i, n in enumerate(data["news"]):
+        where = f"news.json #{i + 1} ({n.get('title', '')[:30]})"
+        need(re.fullmatch(r"\d{4}(\.\d{2}){0,2}", n.get("date", "")), where, "date must look like 2026.09.09 (or 2026.09)")
+        need(n.get("cat") in NEWS_TYPE, where, f"cat must be one of {list(NEWS_TYPE)}")
+        need(n.get("title"), where, "title is empty")
+        for k, v in (("sub", ""), ("where", ""), ("body", []), ("imgs", [])):
+            n[k] = n.get(k) or v
+        n["type"] = NEWS_TYPE.get(n.get("cat"), "event")
+        n["year"] = int(n["date"][:4]) if n.get("date", "")[:4].isdigit() else 0
+    data["news"].sort(key=lambda n: datekey(n.get("date")), reverse=True)
+    for i, t in enumerate(data["talks"]):
+        where = f"talks.json #{i + 1} ({t.get('ev_ko', '')[:30]})"
+        need(re.match(r"\d{4}(\D|$)", t.get("d", "")), where, "d must start with the year, like 2026.11.19")
+        t["planned"] = bool(t.get("planned"))
+        t["y"] = int(t["d"][:4]) if t.get("d", "")[:4].isdigit() else 0
+        for k in ("ev_ko", "ev_en", "t_ko", "t_en"):
+            t[k] = t.get(k) or ""
+    data["talks"].sort(key=lambda t: datekey(t.get("d")), reverse=True)
+    for group, people in data["members"].items():
+        for i, m in enumerate(people):
+            need(m.get("ko") or m.get("en"), f"members.json {group} #{i + 1}", "name is empty")
+            m["group"] = group
+            for k, v in (("en", ""), ("ko", ""), ("section", ""), ("role", ""), ("org", []), ("email", []), ("interests", []), ("period", [])):
+                m[k] = m.get(k) or v
+            # the admin page stores a degree period as {deg, p}; the page script reads [degree, period] pairs
+            m["period"] = [[x.get("deg", ""), x.get("p", "")] if isinstance(x, dict) else x for x in m["period"]]
+            m["img"] = m.get("img") or PLACEHOLDER_PHOTO
+            m["ph"] = m["img"] == PLACEHOLDER_PHOTO
+    data["prof"]["awards"] = sorted(data["prof"].get("awards", []), key=lambda a: datekey(a.get("y")), reverse=True)
+    for g in ("ongoing", "past"):
+        for p in data["projects"][g]:
+            p["areas"] = p.get("areas") or []
+    for i, p in enumerate(data["press"]):
+        need(p.get("url", "").startswith(("http://", "https://")), f"press.json #{i + 1} ({p.get('title', '')[:30]})", "url must start with http")
+    if errors:
+        sys.exit("build.py: fix these entries (they were probably edited on the admin page):\n  " + "\n  ".join(errors))
+
 def main():
     ap = argparse.ArgumentParser(description="Render data/*.json + index.tpl.html into index.html; see the module docstring.")
     ap.add_argument("--sync-gs", action="store_true", help="re-fetch the Google Sites pages and photos, rewrite data/{members,news,professor,talks}.json")
@@ -275,6 +328,7 @@ def main():
         "site": load("site", "it is maintained by hand (hero photo, areas, featured papers)"),
         "press": sorted(load("press", "it is maintained by hand ({\"items\": [{d, kind, title, outlet_ko, outlet_en, url}]})")["items"], key=lambda x: x["d"], reverse=True),
     }
+    normalize(data)
     overrides = {k.lower(): v for k, v in load("area_overrides", "it is maintained by hand").items() if not k.startswith("_")}
     for p in data["pubs"]:  # publications.json may predate a change to AREAS when the Excel files are absent
         p["k"] = tag(p["t"])
